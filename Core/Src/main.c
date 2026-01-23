@@ -80,7 +80,7 @@ static void MX_USART2_UART_Init(void);
 
   // TASK 1 : myPrintf function
 void myPrintf (const char *fmt, ...){
-  char buffer[100000];
+  char buffer[512];
   va_list args;
   va_start(args, fmt);
 
@@ -146,68 +146,125 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
 
+  HAL_Delay(8000);
+
   // Testing Task1
-  // int x = 42;
-  // float y = 3.14;
+  int x = 42;
+  float y = 3.14;
 
-  // myPrintf("value of x = %d, y = %.2f\r\n", x, y);
+  myPrintf("value of x = %d, y = %.2f\r\n", x, y);
 
-  
-  // int a = 4;
-  // int b = 3;
+  //Task 2
+  int a = 4;
+  int b = 3;
 
-  // int LHS = (a + b)*(a+b);
-  // int RHS = power(a,2) + (2*a*b) + power(b, 2) ;
+  int LHS = (a + b)*(a+b);
+  int RHS = power(a,2) + (2*a*b) + power(b, 2) ;
 
-  // myPrintf("a = %d, b = %d\r\n",  a, b);
-  // myPrintf("LHS = %d, RHS = %d\r\n", LHS, RHS);
+  myPrintf("a = %d, b = %d\r\n",  a, b);
+  myPrintf("LHS = %d, RHS = %d\r\n", LHS, RHS);
 
-  // if (LHS == RHS){
-  //   myPrintf("LHS = RHS");
-  // }else{
-  //   myPrintf("LHS not equal to RHS" );
-  // }
+  if (LHS == RHS){
+    myPrintf("LHS = RHS");
+  }else{
+    myPrintf("LHS not equal to RHS" );
+  }
 
+  // Task 3
   char str[] = "Microcontrollers";
   char encrypted[50];
   char decrypted[50];
-
-  int len = sizeof(str)/ sizeof(str[0]);
+  
+  int len = strlen(str);
   int key = 10573;
-
-  int i;
-  for (i = 0; i < len; i++){
-     encrypted[i] = str[i] + (key%256);
-    // ch = ch + (key % 256);
+  
+  myPrintf("Original: %s\r\n", str);
+  HAL_Delay(10);
+  
+  // Encrypt
+  for (int i = 0; i < len; i++){
+     encrypted[i] = str[i] + (key % 256);
   }
-  encrypted[i] = '\0';
-
-  myPrintf("encrypted\r\n", encrypted);
-
-  for (i = 0; i < len; i++){
-     decrypted[i] = encrypted[i] - (key%256);
+  encrypted[len] = '\0';
+  
+  myPrintf("Encrypted: %s\r\n", encrypted);
+  HAL_Delay(10);
+  
+  // Decrypt
+  for (int i = 0; i < len; i++){
+     decrypted[i] = encrypted[i] - (key % 256);
   }
-  decrypted[i] = '\0';
-
-  myPrintf("decrypted\r\n", decrypted);
-  myPrintf("original\r\n", str);
-
+  decrypted[len] = '\0';
+  
+  myPrintf("Decrypted: %s\r\n", decrypted);
+  HAL_Delay(10);
+  
   if (strcmp(str, decrypted) == 0){
-    myPrintf ("Decryption successful\r\n");
-  }else{
-    myPrintf ("Decryption failed\r\n");
+    myPrintf("✓ Decryption successful\r\n");
+  } else {
+    myPrintf("✗ Decryption failed\r\n");
+  }
+  
+
+  //TASK 4 CODE:
+
+  int A[2][2] = {{1, 2}, {3, 4}};
+  int B[2][2] = {{5, 6}, {7, 8}};
+  int C[2][2];
+
+  for (int i = 0; i < 2; i++) {
+      for (int j = 0; j < 2; j++) {
+          C[i][j] = 0;
+          for (int k = 0; k < 2; k++) {
+              C[i][j] += A[i][k] * B[k][j];
+          }
+      }
   }
 
-  // char reply[]= "Hello World\r\n ";
-  while (1)
-  {
-    /* USER CODE END WHILE */
-    // HAL_UART_Transmit(&huart2, (uint8_t*)reply, strlen(reply), HAL_MAX_DELAY);
-   
-    /* USER CODE BEGIN 3 */
+  myPrintf("Matrix A:\r\n");
+  for (int i = 0; i < 2; i++) {
+      for (int j = 0; j < 2; j++) {
+          myPrintf("%d ", A[i][j]);
+      }
+      myPrintf("\r\n");
   }
-  /* USER CODE END 3 */
+
+  myPrintf("Matrix B:\r\n");
+  for (int i = 0; i < 2; i++) {
+      for (int j = 0; j < 2; j++) {
+          myPrintf("%d ", B[i][j]);
+      }
+      myPrintf("\r\n");
+  }
+
+  myPrintf("Matrix C (A*B):\r\n");
+  for (int i = 0; i < 2; i++) {
+      for (int j = 0; j < 2; j++) {
+          myPrintf("%d ", C[i][j]);
+      }
+      myPrintf("\r\n");
+  }
+
+//Task 5:
+myPrintf("Armstrong Numbers between 100 and 999:\r\n");
+
+for (int num = 100; num <= 999; num++) {
+    int digit1 = num / 100;        
+    int digit2 = (num / 10) % 10;     
+    int digit3 = num % 10;         
+    
+    int sum = power(digit1, 3) + power(digit2, 3) + power(digit3, 3);
+    
+    if (sum == num) {
+        myPrintf("%d\r\n", num);
+    }
 }
+  
+  while (1) {
+    HAL_Delay(4000);
+  }
+}
+
 
 /**
   * @brief System Clock Configuration

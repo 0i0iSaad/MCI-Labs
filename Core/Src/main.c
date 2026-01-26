@@ -18,6 +18,8 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "stm32f3xx_hal.h"
+#include "stm32f3xx_hal_def.h"
 #include "string.h"
 #include "stdarg.h"
 #include "stdio.h"
@@ -80,7 +82,7 @@ static void MX_USART2_UART_Init(void);
 
   // TASK 1 : myPrintf function
 void myPrintf (const char *fmt, ...){
-  char buffer[512];
+  char buffer[256];
   va_list args;
   va_start(args, fmt);
 
@@ -124,6 +126,7 @@ int main(void)
 
   /* USER CODE BEGIN Init */
 
+  /* Initialize all configured peripherals */
   /* USER CODE END Init */
 
   /* Configure the system clock */
@@ -145,8 +148,7 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-
-  HAL_Delay(8000);
+  HAL_Delay(5000);
 
   // Testing Task1
   int x = 42;
@@ -154,7 +156,7 @@ int main(void)
 
   myPrintf("value of x = %d, y = %.2f\r\n", x, y);
 
-  //Task 2
+  // Task 2
   int a = 4;
   int b = 3;
 
@@ -164,7 +166,7 @@ int main(void)
   myPrintf("a = %d, b = %d\r\n",  a, b);
   myPrintf("LHS = %d, RHS = %d\r\n", LHS, RHS);
 
-  if (LHS == RHS){
+  if (LHS == RHS){HAL_Delay(4000);
     myPrintf("LHS = RHS");
   }else{
     myPrintf("LHS not equal to RHS" );
@@ -200,9 +202,9 @@ int main(void)
   HAL_Delay(10);
   
   if (strcmp(str, decrypted) == 0){
-    myPrintf("✓ Decryption successful\r\n");
+    myPrintf("Decryption successful\r\n");
   } else {
-    myPrintf("✗ Decryption failed\r\n");
+    myPrintf("Decryption failed\r\n");
   }
   
 
@@ -223,7 +225,10 @@ int main(void)
 
   myPrintf("Matrix A:\r\n");
   for (int i = 0; i < 2; i++) {
-      for (int j = 0; j < 2; j++) {
+      for (int j = 0; j < 2; j++) {int x = 42;
+  float y = 3.14;
+
+  myPrintf("value of x = %d, y = %.2f\r\n", x, y);
           myPrintf("%d ", A[i][j]);
       }
       myPrintf("\r\n");
@@ -261,10 +266,10 @@ for (int num = 100; num <= 999; num++) {
 }
   
   while (1) {
-    HAL_Delay(4000);
+    // HAL_Delay(4000);
+  
   }
 }
-
 
 /**
   * @brief System Clock Configuration
